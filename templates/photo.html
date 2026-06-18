@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo {{ number }} / {{ total }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="back">&#8592; Gallery</a>
+    <span class="counter">{{ number }} / {{ total }}</span>
+  </header>
+
+  <main class="photo-view">
+    <img src="/photos/{{ filename }}" alt="{{ filename }}">
+  </main>
+
+  <nav class="photo-nav">
+    {% if prev_num %}
+      <a href="/{{ prev_num }}" class="nav-btn">&#8249; Prev</a>
+    {% else %}
+      <span class="nav-btn disabled">&#8249; Prev</span>
+    {% endif %}
+
+    <span class="filename">{{ filename }}</span>
+
+    {% if next_num %}
+      <a href="/{{ next_num }}" class="nav-btn">Next &#8250;</a>
+    {% else %}
+      <span class="nav-btn disabled">Next &#8250;</span>
+    {% endif %}
+  </nav>
+
+  <script>
+    const prevNum = {{ prev_num | tojson }};
+    const nextNum = {{ next_num | tojson }};
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" && prevNum) window.location.href = "/" + prevNum;
+      if (e.key === "ArrowRight" && nextNum) window.location.href = "/" + nextNum;
+      if (e.key === "Escape") window.location.href = "/";
+    });
+  </script>
+</body>
+</html>
